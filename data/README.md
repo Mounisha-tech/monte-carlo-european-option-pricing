@@ -6,7 +6,7 @@ This directory contains the historical stock-price data used in the Monte Carlo-
 
 The dataset covers four major market sectors and is used to estimate daily log returns, annualized volatility, and the parameters required for the Monte Carlo and Black–Scholes pricing models.
 
-According to the capstone report, the dataset contains approximately two years of historical daily price observations, with **494 trading-day observations per stock**.
+The dataset contains approximately two years of historical daily price observations, with **494 trading-day observations per stock**.
 
 ## Dataset Structure
 
