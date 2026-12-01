@@ -53,8 +53,9 @@ $$
 Annualized historical volatility is estimated using the 252-trading-day convention:
 
 $$
-\sigma = \mathrm{SD}(R_t)\sqrt{252}
+\sigma = SD(R_t)\sqrt{252}
 $$
+
 **Data field clarification:** Although an inline comment in the notebook refers to adjusted closing prices, the implemented code selects the `Close` column, not `Adj Close`.
 
 ## Using the Dataset with Google Colab
