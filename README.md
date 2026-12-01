@@ -81,7 +81,7 @@ The risk-free interest rate is set at **5.9337%**, based on the yield to maturit
 
 ### 3. Monte Carlo and Black–Scholes Pricing
 
-**Black–Scholes Analytical Pricing**
+**Black–Scholes Analytical Pricing : **
 
 The Black–Scholes model is used to calculate the theoretical price of a European call option. This analytical price serves as the benchmark for evaluating the accuracy of the Monte Carlo estimates.
 
@@ -103,7 +103,7 @@ $$
 
 Here, $N(d_1)$ and $N(d_2)$ represent the cumulative distribution function of the standard normal distribution.
 
-**Monte Carlo Option Pricing**
+**Monte Carlo Option Pricing :**
 
 The Monte Carlo estimate of a European call option price is calculated by discounting the average payoff across $N$ simulated terminal stock prices:
 
@@ -119,7 +119,7 @@ where:
 - $N$ — Number of simulation paths
 - $e^{-rT}$ — Discount factor
 
-**Pricing Error Evaluation**
+**Pricing Error Evaluation :**
 
 The Monte Carlo estimates are compared against the corresponding Black–Scholes analytical prices to assess pricing accuracy.
 
