@@ -39,7 +39,7 @@ The dataset covers approximately two years of historical daily stock-price data,
 
 ### 1. Historical Returns and Volatility
 
-Daily logarithmic returns are calculated as:
+Daily logarithmic returns are calculated from historical closing prices as:
 
 $$
 R_t = \ln\left(\frac{P_t}{P_{t-1}}\right)
@@ -51,23 +51,25 @@ $$
 \sigma = SD(R_t)\sqrt{252}
 $$
 
-Here, SD represents the standard deviation of daily logarithmic returns.
+Here, \(SD\) represents the standard deviation of daily logarithmic returns.
 
-The latest available closing price is used as the initial stock price, \(S_0\). The strike price is set equal to the initial stock price, \(K=S_0\), making the options at-the-money (ATM).
+The latest available closing price is used as the initial stock price (\(S_0\)). The strike price is set equal to the initial stock price (\(K=S_0\)), making the options at-the-money (ATM).
 
 ### 2. Risk-Neutral Geometric Brownian Motion
 
-Terminal stock prices are simulated using the risk-neutral GBM model:
+Terminal stock prices are simulated using the risk-neutral Geometric Brownian Motion (GBM) model:
 
 $$
 S_T = S_0\exp\left[\left(r-\frac{1}{2}\sigma^2\right)T+\sigma\sqrt{T}Z\right]
 $$
 
+where:
+
 $$
 Z \sim N(0,1)
 $$
 
-Where:
+The variables represent:
 
 - \(S_0\): Initial stock price
 - \(r\): Risk-free interest rate
@@ -77,14 +79,13 @@ Where:
 
 ### 3. Monte Carlo and Black–Scholes Pricing
 
-The Monte Carlo estimate for a European call option is calculated as:
+The Monte Carlo estimate of a European call option price is calculated by discounting the average payoff across \(N\) simulated terminal stock prices:
 
 $$
 C_{MC} = e^{-rT}\frac{1}{N}\sum_{i=1}^{N}\max(S_T^{(i)}-K,0)
 $$
 
-The corresponding Black–Scholes analytical price is used as the benchmark. Absolute and percentage pricing errors are calculated to evaluate the accuracy of Monte Carlo estimates.
-
+The corresponding Black–Scholes analytical price is used as the benchmark for evaluating the Monte Carlo estimates. Absolute and percentage pricing errors are calculated to assess the accuracy of the simulation-based estimates.
 ### 4. Convergence Analysis
 
 The experiment evaluates 17 simulation counts:
