@@ -124,7 +124,7 @@ The 25th and 75th percentiles describe the middle half of the observed N* values
 
 The scatter plot compares each stock's annualized historical volatility with its median N* from the 20 independent stability runs.
 
-![Annualized volatility versus median N*](figures/volatility_vs_median_nstar.webp)
+![Annualized volatility versus median N*](figures/volatility_vs_median_nstar.png)
 
 The Spearman rank-correlation analysis using median N* reports:
 
