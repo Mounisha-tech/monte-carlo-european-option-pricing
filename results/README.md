@@ -53,7 +53,7 @@ The Monte Carlo estimates below are compared with Black–Scholes analytical pri
 
 The convergence plot tracks percentage pricing error against the number of simulation paths for all 12 stocks. The dashed horizontal line marks the 1% error tolerance.
 
-![Monte Carlo convergence across 12 NSE stocks](figures/monte_carlo_convergence_12_stocks.webp)
+![Monte Carlo convergence across 12 NSE stocks](figures/monte_carlo_convergence_12_stocks.png)
 
 The errors generally decrease as the number of paths increases. Individual curves are not necessarily monotonic because of random sampling variation.
 
