@@ -81,13 +81,62 @@ The risk-free interest rate is set at **5.9337%**, based on the yield to maturit
 
 ### 3. Monte Carlo and Black–Scholes Pricing
 
-The Monte Carlo estimate of a European call option price is calculated by discounting the average payoff across \(N\) simulated terminal stock prices:
+**Black–Scholes Analytical Pricing**
+
+The Black–Scholes model is used to calculate the theoretical price of a European call option. This analytical price serves as the benchmark for evaluating the accuracy of the Monte Carlo estimates.
+
+The Black–Scholes call option pricing formula is:
+
+$$
+C_{BS} = S_0N(d_1)-Ke^{-rT}N(d_2)
+$$
+
+where:
+
+$$
+d_1 = \frac{\ln(S_0/K)+(r+\frac{\sigma^2}{2})T}{\sigma\sqrt{T}}
+$$
+
+$$
+d_2 = d_1-\sigma\sqrt{T}
+$$
+
+Here, $N(d_1)$ and $N(d_2)$ represent the cumulative distribution function of the standard normal distribution.
+
+**Monte Carlo Option Pricing**
+
+The Monte Carlo estimate of a European call option price is calculated by discounting the average payoff across $N$ simulated terminal stock prices:
 
 $$
 C_{MC} = e^{-rT}\frac{1}{N}\sum_{i=1}^{N}\max(S_T^{(i)}-K,0)
 $$
 
-The corresponding Black–Scholes analytical price is used as the benchmark for evaluating the Monte Carlo estimates. Absolute and percentage pricing errors are calculated to assess the accuracy of the simulation-based estimates.
+where:
+
+- $C_{MC}$ — Monte Carlo estimated call option price
+- $S_T^{(i)}$ — Simulated terminal stock price in the $i$-th simulation
+- $K$ — Strike price
+- $N$ — Number of simulation paths
+- $e^{-rT}$ — Discount factor
+
+**Pricing Error Evaluation**
+
+The Monte Carlo estimates are compared against the corresponding Black–Scholes analytical prices to assess pricing accuracy.
+
+The absolute pricing error is calculated as:
+
+$$
+\text{Absolute Error} = |C_{MC}-C_{BS}|
+$$
+
+The percentage pricing error is calculated as:
+
+$$
+\text{Percentage Error} =
+\frac{|C_{MC}-C_{BS}|}{C_{BS}}\times100
+$$
+
+These error measures are used to evaluate the accuracy and convergence of the Monte Carlo simulation relative to the Black–Scholes benchmark.
 ### 4. Convergence Analysis
 
 The experiment evaluates 17 simulation counts:
