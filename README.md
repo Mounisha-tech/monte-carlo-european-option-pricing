@@ -53,7 +53,7 @@ $$
 
 Here, \(SD\) represents the standard deviation of daily logarithmic returns.
 
-The latest available closing price is used as the initial stock price (\(S_0\)). The strike price is set equal to the initial stock price (\(K=S_0\)), making the options at-the-money (ATM).
+The latest available closing price is used as the initial stock price (\(S_0\)). The strike price is set equal to the initial stock price (\(K = S_0\)), making the option at-the-money (ATM).
 
 ### 2. Risk-Neutral Geometric Brownian Motion
 
@@ -69,13 +69,13 @@ $$
 Z \sim N(0,1)
 $$
 
-The variables represent:
+where:
 
-- \(S_0\): Initial stock price
-- \(r\): Risk-free interest rate
-- \(\sigma\): Annualized historical volatility
-- \(T\): Time to maturity in years
-- \(Z\): Standard normal random variable
+- \(S_0\) — Initial stock price
+- \(r\) — Risk-free interest rate
+- \(\sigma\) — Annualized historical volatility
+- \(T\) — Time to maturity (in years)
+- \(Z\) — Standard normal random variable
 
 ### 3. Monte Carlo and Black–Scholes Pricing
 
