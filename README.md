@@ -71,11 +71,11 @@ $$
 
 where:
 
-- \(S_0\) — Initial stock price
-- \(r\) — Risk-free interest rate
-- \(\sigma\) — Annualized historical volatility
-- \(T\) — Time to maturity (in years)
-- \(Z\) — Standard normal random variable
+- $S_0$ — Initial stock price
+- $r$ — Risk-free interest rate
+- $\sigma$ — Annualized historical volatility
+- $T$ — Time to maturity (in years)
+- $Z$ — Standard normal random variable
 
 ### 3. Monte Carlo and Black–Scholes Pricing
 
