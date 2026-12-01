@@ -353,8 +353,8 @@ Potential extensions include:
 ## Team
 
 - **Mounisha Vuppu** (23BCE8232)
-- **Sanjana Nalam** (23BCE8188)
 - **Navya Ala** (23BCE9536)
+- **Sanjana Nalam** (23BCE8188)
 - **Mausumi Kommineni** (23BCE8048)
 
 **Project Guide:** Dr. Vasavi Sanikommu  
