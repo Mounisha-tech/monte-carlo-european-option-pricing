@@ -33,7 +33,7 @@ The main experiment analyzes 12 Indian equities across four sectors.
 | Energy | Reliance Industries, ONGC, NTPC |
 | Consumer Goods | Hindustan Unilever, ITC |
 
-The capstone report describes approximately two years of historical daily price data, representing 494 trading-day observations per stock.
+The dataset covers approximately two years of historical daily stock-price data, comprising 494 trading-day observations for each stock.
 
 ## Methodology
 
