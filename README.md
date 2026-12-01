@@ -1,6 +1,5 @@
 # Convergence Efficiency of Monte Carlo-Based European Option Pricing
 
-**Project Type:** B.Tech Capstone Project  
 **Institution:** School of Computer Science and Engineering, VIT-AP University, Amaravati, India  
 **Project Guide:** Dr. Vasavi Sanikommu
 
