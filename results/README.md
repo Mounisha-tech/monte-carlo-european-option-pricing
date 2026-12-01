@@ -103,7 +103,7 @@ All 12 stocks completed all 20 stability runs. Median N* ranges from 12,500 path
 
 The 25th and 75th percentiles describe the middle half of the observed N* values. The coefficient of variation (CV) is expressed as a percentage.
 
-| Stock | Median N* | 25th percentile | 75th percentile | CV (%) |
+| Stock | Median N* | 25th percentile | 75th percentile | Coeffecient of Variation (%) |
 |---|---:|---:|---:|---:|
 | TCS | 15,000 | 13,750 | 30,000 | 137.91 |
 | Infosys | 20,000 | 10,000 | 32,500 | 81.24 |
@@ -118,7 +118,7 @@ The 25th and 75th percentiles describe the middle half of the observed N* values
 | ITC | 12,500 | 5,000 | 21,250 | 97.95 |
 | Hindustan Unilever | 17,500 | 10,000 | 25,000 | 84.56 |
 
-**Observation:** Wipro has the lowest reported CV (80.05%), whereas ICICI Bank has the highest (155.60%). The values show substantial run-to-run variability, so a single N* estimate should be interpreted with caution.
+**Observation:** Wipro has the lowest reported Coeffecient of Variation (80.05%), whereas ICICI Bank has the highest (155.60%). The values show substantial run-to-run variability, so a single N* estimate should be interpreted with caution.
 
 ## 5. Relationship between volatility and median N*
 
