@@ -77,6 +77,8 @@ where:
 - $T$ — Time to maturity (in years)
 - $Z$ — Standard normal random variable
 
+The risk-free interest rate is set at **5.9337%**, based on the yield to maturity (YTM) of the 91-day Government of India Treasury Bill, as reported in the Reserve Bank of India's auction results dated 28 October 2026 ([RBI source](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63877)).
+
 ### 3. Monte Carlo and Black–Scholes Pricing
 
 The Monte Carlo estimate of a European call option price is calculated by discounting the average payoff across \(N\) simulated terminal stock prices:
