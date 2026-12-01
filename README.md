@@ -51,9 +51,9 @@ $$
 \sigma = SD(R_t)\sqrt{252}
 $$
 
-Here, \(SD\) represents the standard deviation of daily logarithmic returns.
+Here, $SD$ represents the standard deviation of daily logarithmic returns.
 
-The latest available closing price is used as the initial stock price (\(S_0\)). The strike price is set equal to the initial stock price (\(K = S_0\)), making the option at-the-money (ATM).
+The latest available closing price is used as the initial stock price, $S_0$. The strike price is set equal to the initial stock price, $K = S_0$, making the option at-the-money (ATM).
 
 ### 2. Risk-Neutral Geometric Brownian Motion
 
