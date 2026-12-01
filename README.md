@@ -81,7 +81,7 @@ The risk-free interest rate is set at **5.9337%**, based on the yield to maturit
 
 ### 3. Monte Carlo and Black–Scholes Pricing
 
-**Black–Scholes Analytical Pricing : **
+**Black–Scholes Analytical Pricing :**
 
 The Black–Scholes model is used to calculate the theoretical price of a European call option. This analytical price serves as the benchmark for evaluating the accuracy of the Monte Carlo estimates.
 
