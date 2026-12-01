@@ -172,11 +172,11 @@ Detailed numerical results, comparison tables, and visualizations are available 
 
 ### Monte Carlo Convergence
 
-![Monte Carlo convergence across 12 stocks](results/figures/monte_carlo_convergence_12_stocks.webp)
+![Monte Carlo convergence across 12 stocks](results/figures/monte_carlo_convergence_12_stocks.png)
 
 ### Volatility vs. Median N\*
 
-![Annualized volatility versus median N-star](results/figures/volatility_vs_median_nstar.webp)
+![Annualized volatility versus median N-star](results/figures/volatility_vs_median_nstar.png)
 
 The Results section includes stock volatility statistics, Black–Scholes and Monte Carlo price comparisons, initial N\* values, repeated-run stability statistics, Spearman correlation analysis, and Jiang and Xiao validation tables.
 
