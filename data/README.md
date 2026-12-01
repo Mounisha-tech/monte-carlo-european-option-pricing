@@ -94,11 +94,11 @@ print("Dataset archive created successfully!")
 
 ## Data Source and Attribution
 
-The capstone report identifies Yahoo Finance, accessed through the `yfinance` library, as the source used for historical stock-price data.
+Historical stock-price data used in this project were sourced from **Yahoo Finance** through the `yfinance` Python library.
 
-Users should retain appropriate source attribution and review the applicable data-provider terms before reusing or redistributing the dataset.
+Users are advised to retain appropriate source attribution and review the applicable data-provider terms before reusing or redistributing the dataset.
 
-The inclusion of these files in this repository does not imply unrestricted rights for commercial redistribution or other uses.
+The availability of these files in this repository does not grant unrestricted rights for commercial redistribution or other uses.
 
 ---
 
