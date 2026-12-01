@@ -44,17 +44,17 @@ df = pd.read_csv(
 close = df["Close"].iloc[:, 0]
 ```
 
-The selected `Close` values are used to calculate daily logarithmic returns:
+The selected closing prices are used to calculate daily logarithmic returns:
 
-\[
+$$
 R_t = \ln\left(\frac{P_t}{P_{t-1}}\right)
-\]
+$$
 
-Annualized historical volatility is then estimated using the 252-trading-day convention:
+Annualized historical volatility is estimated using the 252-trading-day convention:
 
-\[
+$$
 \sigma = \operatorname{Std}(R_t)\sqrt{252}
-\]
+$$
 
 **Data field clarification:** Although an inline comment in the notebook refers to adjusted closing prices, the implemented code selects the `Close` column, not `Adj Close`.
 
