@@ -1,31 +1,37 @@
-# Dataset
+# Historical Stock Price Dataset
 
-The repository includes the historical stock-price CSV files used in the main 12-stock Monte Carlo option-pricing experiment.
+## Overview
 
-## Included files
+This directory contains the historical stock-price data used in the Monte Carlo-based European option-pricing analysis of 12 large-cap Indian equities.
 
-The dataset is stored in `data/Indian_Stocks_Data/` and contains 12 CSV files:
+The dataset covers four major market sectors and is used to estimate daily log returns, annualized volatility, and the parameters required for the Monte Carlo and Black–Scholes pricing models.
 
-| File | Company |
-|---|---|
-| `TCS.csv` | Tata Consultancy Services |
-| `Infosys.csv` | Infosys |
-| `Wipro.csv` | Wipro |
-| `HCL_Tech.csv` | HCL Technologies |
-| `HDFC_Bank.csv` | HDFC Bank |
-| `ICICI_Bank.csv` | ICICI Bank |
-| `SBI.csv` | State Bank of India |
-| `Reliance.csv` | Reliance Industries |
-| `ONGC.csv` | Oil and Natural Gas Corporation |
-| `NTPC.csv` | NTPC |
-| `HUL.csv` | Hindustan Unilever |
-| `ITC.csv` | ITC |
+According to the capstone report, the dataset contains approximately two years of historical daily price observations, with **494 trading-day observations per stock**.
 
-The capstone report describes the main dataset as approximately two years of historical daily prices, with 494 trading-day observations per stock. It identifies the stocks using their NSE tickers and describes `yfinance` as the data-acquisition tool.
+## Dataset Structure
 
-## Data format
+The CSV files are organized under `data/Indian_Stocks_Data/`.
 
-The CSV files use a two-row column header. The first column contains the date index. In the main pricing workflow, the notebook reads the `Close` field using:
+| Sector | Company | Dataset File |
+|---|---|---|
+| Information Technology | TCS | `TCS.csv` |
+| Information Technology | Infosys | `Infosys.csv` |
+| Information Technology | Wipro | `Wipro.csv` |
+| Information Technology | HCL Technologies | `HCL_Tech.csv` |
+| Banking | HDFC Bank | `HDFC_Bank.csv` |
+| Banking | ICICI Bank | `ICICI_Bank.csv` |
+| Banking | State Bank of India | `SBI.csv` |
+| Energy | Reliance Industries | `Reliance.csv` |
+| Energy | ONGC | `ONGC.csv` |
+| Energy | NTPC | `NTPC.csv` |
+| Consumer Goods | Hindustan Unilever | `HUL.csv` |
+| Consumer Goods | ITC | `ITC.csv` |
+
+## Data Format and Preprocessing
+
+The CSV files use a two-level column header, with the date stored in the first column.
+
+The main implementation loads the files using Pandas:
 
 ```python
 df = pd.read_csv(
@@ -38,13 +44,31 @@ df = pd.read_csv(
 close = df["Close"].iloc[:, 0]
 ```
 
-**Note:** The code selects `Close`, not `Adj Close`. An inline comment in the notebook refers to adjusted closing prices, but the implemented selection is the `Close` column.
+The selected `Close` values are used to calculate daily logarithmic returns:
 
-## Running the final notebook in Google Colab
+\[
+R_t = \ln\left(\frac{P_t}{P_{t-1}}\right)
+\]
 
-The dataset files are already stored in this repository, under `data/Indian_Stocks_Data/`. The current notebook's first cell, however, prompts for a ZIP file named `Indian_Stocks_Data.zip` and extracts its contents directly into `/content/indian_stocks/`.
+Annualized historical volatility is then estimated using the 252-trading-day convention:
 
-To prepare the ZIP expected by the notebook, place the 12 CSV files directly at the root of the archive (do not include an extra parent folder). For example, from the repository root, run:
+\[
+\sigma = \operatorname{Std}(R_t)\sqrt{252}
+\]
+
+**Data field clarification:** Although an inline comment in the notebook refers to adjusted closing prices, the implemented code selects the `Close` column, not `Adj Close`.
+
+## Using the Dataset with Google Colab
+
+The final project notebook is designed to run in Google Colab. Its initial cell prompts the user to upload an archive named `Indian_Stocks_Data.zip` and extracts the files into:
+
+```text
+/content/indian_stocks/
+```
+
+Since the individual CSV files are already included in this repository, you can generate the required ZIP archive locally.
+
+Run the following Python code from the repository root:
 
 ```python
 from pathlib import Path
@@ -55,10 +79,27 @@ data_dir = Path("data/Indian_Stocks_Data")
 with ZipFile("Indian_Stocks_Data.zip", "w", ZIP_DEFLATED) as archive:
     for csv_file in sorted(data_dir.glob("*.csv")):
         archive.write(csv_file, arcname=csv_file.name)
+
+print("Dataset archive created successfully!")
 ```
 
-Then open `notebooks/MCS_with_Jiang_Xiao_Validation.ipynb` in Google Colab, run the first cell, and upload the generated `Indian_Stocks_Data.zip`. Continue running the notebook cells in order.
+**Important:** The ZIP archive should contain the 12 CSV files directly at its root, without an additional parent directory.
 
-## Data usage and attribution
+### Execution Steps
 
-The project report describes the historical data as sourced using Yahoo Finance/`yfinance` for the listed NSE equities. Please retain appropriate source attribution and check the applicable Yahoo Finance data terms before reusing or redistributing the data. The presence of the CSV files in this repository does not imply that the data is licensed for unrestricted commercial use.
+1. Open `notebooks/MCS_with_Jiang_Xiao_Validation.ipynb` in Google Colab.
+2. Execute the first notebook cell.
+3. Upload the generated `Indian_Stocks_Data.zip` file when prompted.
+4. Execute the remaining notebook cells in sequence.
+
+## Data Source and Attribution
+
+The capstone report identifies Yahoo Finance, accessed through the `yfinance` library, as the source used for historical stock-price data.
+
+Users should retain appropriate source attribution and review the applicable data-provider terms before reusing or redistributing the dataset.
+
+The inclusion of these files in this repository does not imply unrestricted rights for commercial redistribution or other uses.
+
+---
+
+**Related Resource:** [Project Notebook](../notebooks/MCS_with_Jiang_Xiao_Validation.ipynb)
