@@ -257,8 +257,9 @@ monte-carlo-european-option-pricing/
 │
 ├── results/
 │   ├── figures/
-│   │   ├── monte_carlo_convergence_12_stocks.webp
-│   │   └── volatility_vs_median_nstar.webp
+|   |   ├──list_of_figures.txt
+│   │   ├── monte_carlo_convergence_12_stocks.png
+│   │   └── volatility_vs_median_nstar.png
 │   └── README.md
 │
 ├── .gitignore
