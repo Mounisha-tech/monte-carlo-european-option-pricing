@@ -1,1 +1,2 @@
-
+monte_carlo_convergence_12_stocks.png
+volatility_vs_median_nstar.png
