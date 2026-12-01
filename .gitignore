@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Dataset archive / extracted data (do not commit by default)
+Indian_Stocks_Data.zip
+indian_stocks/
+data/*.csv
+
+# Generated outputs (add only reviewed final figures/tables)
+*.png
+*.csv
