@@ -1,35 +1,36 @@
 # Convergence Efficiency of Monte Carlo-Based European Option Pricing
 
-**Repository:** [`monte-carlo-european-option-pricing`](https://github.com/Mounisha-tech/monte-carlo-european-option-pricing)  
-**Project type:** B.Tech Capstone Project  
+**Project Type:** B.Tech Capstone Project  
 **Institution:** School of Computer Science and Engineering, VIT-AP University, Amaravati, India  
-**Project guide:** Dr. Vasavi Sanikommu
+**Project Guide:** Dr. Vasavi Sanikommu
 
 ## Overview
 
-This project studies how efficiently Monte Carlo simulation prices European call options for 12 large-cap Indian equities. Monte Carlo estimates are compared with the analytical Black–Scholes price, and the analysis estimates how many simulation paths are required for the relative pricing error to fall below a 1% tolerance.
+This project investigates the convergence efficiency of Monte Carlo simulation for pricing European call options across 12 large-cap Indian equities.
 
-Beyond a single convergence run, the project repeats the pricing and convergence experiments with different random seeds. This helps examine how much the estimated simulation requirement changes because of random sampling, and whether historical stock volatility is associated with the typical number of paths required.
+Monte Carlo price estimates are compared against analytical Black–Scholes prices to determine the number of simulation paths required to achieve a relative pricing error below 1%.
 
-## Research objectives
+The study further examines the stability of simulation requirements through repeated experiments and investigates the relationship between historical stock volatility and the number of paths required for convergence.
+
+## Research Objectives
 
 - Implement Monte Carlo pricing of at-the-money European call options using Geometric Brownian Motion (GBM).
-- Use Black–Scholes option prices as the analytical benchmark for the main experiment.
-- Track Monte Carlo pricing error over a predefined range of simulation counts.
-- Identify the minimum tested number of paths, **N\***, that satisfies the 1% error tolerance and continues to satisfy it at every larger tested path count.
-- Assess the variability of N\* across 20 independent convergence experiments per stock.
-- Evaluate pricing-error variability with 30 independent pricing runs per stock at 100,000 paths.
-- Study the relationship between annualized historical volatility and the median N\*.
+- Compare Monte Carlo estimates with Black–Scholes analytical prices.
+- Analyze pricing errors across different simulation counts.
+- Identify the minimum tested number of paths, **N\***, required to maintain pricing error below 1%.
+- Evaluate the stability of N\* through 20 repeated convergence experiments per stock.
+- Measure pricing-error variability through 30 independent pricing runs per stock.
+- Investigate the relationship between annualized historical volatility and median N\*.
 - Validate the numerical implementation against published examples discussed by Jiang and Xiao.
 
-## Stocks covered
+## Stocks Covered
 
-The main experiment uses 12 Indian equities from four broad sectors:
+The main experiment analyzes 12 Indian equities across four sectors.
 
 | Sector | Companies |
 |---|---|
 | Information Technology | TCS, Infosys, Wipro, HCL Technologies |
-| Banking | HDFC Bank, ICICI Bank, State Bank of India (SBI) |
+| Banking | HDFC Bank, ICICI Bank, State Bank of India |
 | Energy | Reliance Industries, ONGC, NTPC |
 | Consumer Goods | Hindustan Unilever, ITC |
 
@@ -37,46 +38,57 @@ The capstone report describes approximately two years of historical daily price 
 
 ## Methodology
 
-### 1. Historical returns and volatility
+### 1. Historical Returns and Volatility
 
-For each stock, daily logarithmic returns are calculated as:
+Daily logarithmic returns are calculated as:
 
-\[
+$$
 R_t = \ln\left(\frac{P_t}{P_{t-1}}\right)
-\]
+$$
 
 Annualized historical volatility is estimated using the 252-trading-day convention:
 
-\[
-\sigma = \operatorname{Std}(R_t)\sqrt{252}
-\]
+$$
+\sigma = SD(R_t)\sqrt{252}
+$$
 
-The latest available closing price is used as the spot price, \(S_0\). The strike price is set equal to spot, \(K=S_0\), making the main experiment at-the-money (ATM).
+Here, SD represents the standard deviation of daily logarithmic returns.
 
-### 2. Risk-neutral Geometric Brownian Motion
+The latest available closing price is used as the initial stock price, \(S_0\). The strike price is set equal to the initial stock price, \(K=S_0\), making the options at-the-money (ATM).
 
-The final project notebook simulates terminal stock prices using the risk-neutral GBM expression:
+### 2. Risk-Neutral Geometric Brownian Motion
 
-\[
-S_T = S_0\exp\left[\left(r-\frac{1}{2}\sigma^2\right)T + \sigma\sqrt{T}Z\right],
-\qquad Z\sim\mathcal{N}(0,1)
-\]
+Terminal stock prices are simulated using the risk-neutral GBM model:
 
-where \(r\) is the risk-free rate, \(\sigma\) is annualized historical volatility, \(T\) is time to maturity in years, and \(Z\) is a standard normal random variable.
+$$
+S_T = S_0\exp\left[\left(r-\frac{1}{2}\sigma^2\right)T+\sigma\sqrt{T}Z\right]
+$$
 
-### 3. Monte Carlo and Black–Scholes pricing
+$$
+Z \sim N(0,1)
+$$
 
-The Monte Carlo estimate for a European call option is the discounted average payoff:
+Where:
 
-\[
-C_{MC}=e^{-rT}\frac{1}{N}\sum_{i=1}^{N}\max\left(S_T^{(i)}-K,0\right)
-\]
+- \(S_0\): Initial stock price
+- \(r\): Risk-free interest rate
+- \(\sigma\): Annualized historical volatility
+- \(T\): Time to maturity in years
+- \(Z\): Standard normal random variable
 
-The corresponding Black–Scholes analytical call price is calculated using the same main-experiment option and market parameters. The absolute and percentage differences between the Monte Carlo and Black–Scholes prices are then measured.
+### 3. Monte Carlo and Black–Scholes Pricing
 
-### 4. Convergence criterion
+The Monte Carlo estimate for a European call option is calculated as:
 
-The main experiment tests the following simulation counts:
+$$
+C_{MC} = e^{-rT}\frac{1}{N}\sum_{i=1}^{N}\max(S_T^{(i)}-K,0)
+$$
+
+The corresponding Black–Scholes analytical price is used as the benchmark. Absolute and percentage pricing errors are calculated to evaluate the accuracy of Monte Carlo estimates.
+
+### 4. Convergence Analysis
+
+The experiment evaluates 17 simulation counts:
 
 ```text
 100, 500, 1,000, 5,000, 10,000, 15,000, 20,000, 25,000,
@@ -84,128 +96,207 @@ The main experiment tests the following simulation counts:
 300,000, 400,000, 500,000
 ```
 
-The tolerance is **1% relative pricing error**. N\* is defined as the first tested simulation count for which the percentage error is below 1% and remains below 1% for all larger tested counts. This persistence condition avoids choosing a path count that happens to pass the tolerance in only one isolated run of the candidate grid.
+The convergence tolerance is set to **1% relative pricing error**.
 
-### 5. Repeated-run analysis
+N\* is defined as the first tested simulation count at which the percentage pricing error falls below 1% and remains below this threshold for all larger tested simulation counts.
 
-Two separate repeated experiments are performed:
+### 5. Repeated-Run Analysis
 
-- **Pricing-error analysis:** 30 pricing runs per stock, each using 100,000 paths and a different seed. RMSE and MAE are calculated against the Black–Scholes benchmark.
-- **N\* stability analysis:** the complete N\* identification process is repeated 20 times per stock with different seeds. Median, minimum, maximum, standard deviation, 25th percentile, 75th percentile, and coefficient of variation are reported.
+Two separate repeated experiments are conducted:
 
-### 6. Volatility association
+**Pricing Error Analysis**
+- 30 independent pricing runs per stock.
+- Each run uses 100,000 simulation paths.
+- RMSE and MAE are calculated against the Black–Scholes benchmark.
 
-Spearman's rank correlation is calculated between annualized historical volatility and median N\* across the 12 stocks. The reported result is:
+**N\* Stability Analysis**
+- 20 independent convergence experiments per stock.
+- Different random seeds are used across runs.
+- Median, minimum, maximum, standard deviation, percentiles, and coefficient of variation are evaluated.
 
-| Measure | Result |
+### 6. Volatility Association
+
+Spearman's rank correlation is used to examine the relationship between annualized historical volatility and median N\* across the 12 stocks.
+
+| Statistical Measure | Result |
 |---|---:|
 | Number of stocks | 12 |
-| Spearman correlation (\(\rho\)) | 0.5918 |
+| Spearman correlation (ρ) | 0.5918 |
 | p-value | 0.0426 |
 | Significance level | 0.05 |
 
-This indicates a moderate positive monotonic association in the selected sample. It does **not** establish that volatility alone causes higher simulation requirements.
+The results indicate a moderate positive monotonic association between historical volatility and median simulation requirements. This relationship does not establish causation.
 
-## Main experiment settings
+## Main Experiment Parameters
 
-| Parameter | Setting |
+| Parameter | Value |
 |---|---:|
-| Option | European call |
-| Moneyness | At-the-money (\(K=S_0\)) |
-| Time to maturity | \(32/365\) years |
-| Risk-free rate | 5.9337% |
-| Error tolerance | 1% relative error |
-| Candidate simulation counts | 17 values, 100 to 500,000 |
-| Independent pricing runs | 30 per stock at 100,000 paths |
-| N\* stability runs | 20 per stock |
-| Annualization convention | 252 trading days |
+| Option Type | European Call |
+| Moneyness | At-the-Money (K = S₀) |
+| Time to Maturity | 32/365 years |
+| Risk-Free Rate | 5.9337% |
+| Pricing Error Tolerance | 1% |
+| Candidate Simulation Counts | 17 |
+| Simulation Count Range | 100–500,000 |
+| Independent Pricing Runs | 30 per stock |
+| N\* Stability Runs | 20 per stock |
+| Annualization Convention | 252 trading days |
 
-## Key findings reported in the capstone
+## Key Findings
 
-- At 100,000 paths, all 12 stocks have Monte Carlo prices within 1% relative error of their Black–Scholes benchmarks. The reported errors range from 0.1452% for HDFC Bank to 0.8142% for Reliance.
-- In the initial convergence run, N\* ranges from 5,000 paths for ICICI Bank and Hindustan Unilever to 75,000 paths for Infosys and Reliance.
-- Across the 20 repeated N\* experiments, median N\* ranges from 12,500 paths for ITC to 40,000 paths for NTPC.
-- The coefficient of variation of N\* ranges from 80.05% for Wipro to 155.60% for ICICI Bank, demonstrating that the estimated path requirement can vary substantially across random samples.
-- The median-N\* Spearman analysis reports \(\rho=0.5918\) and \(p=0.0426\). This is statistically significant at the 5% level for this 12-stock sample, but it is an association rather than a causal result.
-- Convergence errors generally decrease as the number of paths increases, but individual values need not decline monotonically because of random sampling.
+- All 12 stocks achieve Monte Carlo pricing errors below 1% at 100,000 simulation paths.
+- The reported pricing errors range from 0.1452% for HDFC Bank to 0.8142% for Reliance.
+- Initial N\* values range from 5,000 to 75,000 paths across the selected stocks.
+- Median N\* from the 20 repeated experiments ranges from 12,500 paths for ITC to 40,000 paths for NTPC.
+- The coefficient of variation of N\* ranges from 80.05% for Wipro to 155.60% for ICICI Bank, indicating substantial run-to-run variability.
+- The median-N\* Spearman analysis reports a correlation of 0.5918 with a p-value of 0.0426.
+- Pricing errors generally decrease as the simulation count increases, although individual estimates may fluctuate because of random sampling.
 
-## Numerical validation sections
+## Numerical Validation
 
-The final notebook contains two additional numerical validation exercises separate from the 12-stock Indian-equity experiment:
+The final notebook includes two additional numerical validation exercises, separate from the main Indian-equity experiment.
 
-- **Jiang validation:** six published cases (AAPL, GOOG, KO, XOM, SPY, and DIA), using the dividend-adjusted Black–Scholes and risk-neutral Monte Carlo formulas. The notebook uses 1,000,000 paths and a fixed seed for its independent Monte Carlo validation run. The published path count and seed are not reported, so this is a comparison, not an exact replication.
-- **Xiao validation:** six cases (RUN, AMZN, SPOT, GOOG, META, and TSLA). The notebook obtains adjusted closing prices from Yahoo Finance for July 20, 2022 through October 20, 2022, uses the reported 5.34% LIBOR rate and one-year horizon, and runs an independent 1,000,000-path Monte Carlo estimate with a fixed seed. This is also a numerical validation rather than an exact reproduction of the original simulation settings.
+**Jiang (2019) Validation**
 
-## Repository structure
+Six cases are examined: AAPL, GOOG, KO, XOM, SPY, and DIA. The validation compares the published results with independent Monte Carlo and Black–Scholes calculations using the corresponding model parameters.
+
+**Xiao (2023) Validation**
+
+Six cases are examined: RUN, AMZN, SPOT, GOOG, META, and TSLA. Historical adjusted closing prices are retrieved through Yahoo Finance using `yfinance`, and the resulting option prices are compared with the reported study results.
+
+These are numerical validation exercises rather than exact reproductions of the original studies' simulation settings.
+
+## Results and Visualizations
+
+Detailed numerical results, comparison tables, and visualizations are available in the [Results directory](results/README.md).
+
+### Monte Carlo Convergence
+
+![Monte Carlo convergence across 12 stocks](results/figures/monte_carlo_convergence_12_stocks.webp)
+
+### Volatility vs. Median N\*
+
+![Annualized volatility versus median N-star](results/figures/volatility_vs_median_nstar.webp)
+
+The Results section includes stock volatility statistics, Black–Scholes and Monte Carlo price comparisons, initial N\* values, repeated-run stability statistics, Spearman correlation analysis, and Jiang and Xiao validation tables.
+
+## Repository Structure
 
 ```text
 monte-carlo-european-option-pricing/
+│
 ├── data/
+│   ├── Indian_Stocks_Data/
+│   │   ├── TCS.csv
+│   │   ├── Infosys.csv
+│   │   ├── Wipro.csv
+│   │   ├── HCL_Tech.csv
+│   │   ├── HDFC_Bank.csv
+│   │   ├── ICICI_Bank.csv
+│   │   ├── SBI.csv
+│   │   ├── Reliance.csv
+│   │   ├── ONGC.csv
+│   │   ├── NTPC.csv
+│   │   ├── HUL.csv
+│   │   └── ITC.csv
 │   └── README.md
+│
 ├── notebooks/
 │   └── MCS_with_Jiang_Xiao_Validation.ipynb
+│
 ├── results/
+│   ├── figures/
+│   │   ├── monte_carlo_convergence_12_stocks.webp
+│   │   └── volatility_vs_median_nstar.webp
 │   └── README.md
+│
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## How to run
+## How to Run
 
-The final notebook is designed to run in **Google Colab**.
+The final project notebook is designed to run in **Google Colab**.
 
-1. Open `notebooks/MCS_with_Jiang_Xiao_Validation.ipynb` in Google Colab.
-2. Run the first cell and upload `Indian_Stocks_Data.zip` when prompted.
-3. Run the subsequent cells in order. The notebook extracts the archive to `/content/indian_stocks/` and loads the 12 stock CSV files.
-4. The Xiao validation section uses `yfinance` to retrieve the historical adjusted-close data for its six validation tickers.
+### 1. Clone the Repository
 
-The main stock archive is not included in this repository. The main data-loading code reads the `Close` field from CSV files with a two-row header; an inline comment in the notebook describes this as adjusted closing prices, but the selected field is `Close`, not `Adj Close`. Please check the original dataset's source and redistribution terms before publishing or sharing the archive.
+```bash
+git clone https://github.com/Mounisha-tech/monte-carlo-european-option-pricing.git
+```
+
+### 2. Prepare the Dataset Archive
+
+The 12 CSV files are included in `data/Indian_Stocks_Data/`.
+
+The notebook's first cell prompts for a ZIP archive named `Indian_Stocks_Data.zip`. Generate this archive from the repository root using:
+
+```python
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+
+data_dir = Path("data/Indian_Stocks_Data")
+
+with ZipFile("Indian_Stocks_Data.zip", "w", ZIP_DEFLATED) as archive:
+    for csv_file in sorted(data_dir.glob("*.csv")):
+        archive.write(csv_file, arcname=csv_file.name)
+```
+
+The ZIP should contain the 12 CSV files directly at its root, without an extra parent directory.
+
+### 3. Open the Notebook
+
+Open `notebooks/MCS_with_Jiang_Xiao_Validation.ipynb` in Google Colab.
+
+### 4. Upload the Dataset
+
+Run the first notebook cell and upload the generated `Indian_Stocks_Data.zip` archive. The notebook extracts the files into `/content/indian_stocks/`.
+
+### 5. Execute the Analysis
+
+Run the remaining notebook cells in sequence to perform stock analysis, option pricing, convergence experiments, repeated-run validation, and numerical comparisons.
+
+The Xiao validation section uses `yfinance` to retrieve historical data for its validation tickers.
 
 ## Dependencies
 
-- Python 3
-- NumPy
-- Pandas
-- SciPy
-- Matplotlib
-- yfinance (for the Xiao validation section)
-- Google Colab (for the notebook's file-upload cell and hosted execution)
+The project uses the following Python libraries:
 
-Install the Python packages in a compatible environment with:
+```text
+numpy
+pandas
+scipy
+matplotlib
+yfinance
+```
+
+Install them using:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-The first notebook cell imports `google.colab.files`; local Jupyter users will need to adapt that upload step and the `/content/` paths before running the notebook outside Colab.
-
-## Outputs
-
-The notebook generates result tables and figures during execution, including:
-
-- Stock volatility estimates.
-- The 12-stock Monte Carlo and Black–Scholes price comparison.
-- Initial N\* values across the 12 stocks.
-- The 20-run N\* stability table and additional stability statistics.
-- The Monte Carlo convergence plot.
-- The volatility-versus-median-N\* scatter plot.
-- Jiang and Xiao numerical validation comparison tables.
-
-Reviewed figures and tables can be added to `results/`. Generated CSV and PNG files are ignored by default until selected for publication.
+Google Colab provides the notebook execution environment and its file-upload functionality.
 
 ## Limitations
 
-- The Black–Scholes value is the analytical benchmark; the main study does not compare the estimates with traded option quotes.
-- The main pricing experiment uses historical volatility in a constant-volatility GBM framework and does not include a dividend yield.
-- The main experiment is limited to at-the-money European call options with a 32-day maturity.
-- N\* depends on the selected candidate simulation-count grid, the 1% tolerance, and the random seed.
-- The volatility analysis covers only 12 stocks. Its correlation result should not be generalized as a causal relationship.
-- The Jiang and Xiao sections are independent numerical validation exercises; their simulation paths and seeds are not fully documented in the cited studies.
+- Black–Scholes prices serve as the analytical benchmark; the main experiment does not compare prices against actual traded option quotes.
+- The main pricing model assumes constant volatility and follows a Geometric Brownian Motion framework.
+- The main analysis is limited to at-the-money European call options with a 32-day maturity.
+- Historical volatility may not accurately represent future market expectations.
+- N\* depends on the selected simulation-count grid, error tolerance, and random seed.
+- The volatility association is based on only 12 stocks and should not be interpreted as a causal relationship.
 
-## Future work
+## Future Work
 
-Potential extensions described in the capstone include examining different option moneyness levels, applying variance-reduction methods such as antithetic variates, control variates, and quasi-Monte Carlo, studying American-style options using least-squares Monte Carlo, testing stochastic-volatility or jump-diffusion models, and developing a dashboard for user-supplied price histories and simulation-requirement estimates.
+Potential extensions include:
+
+- Studying in-the-money, at-the-money, and out-of-the-money options.
+- Evaluating different option maturities and volatility estimation windows.
+- Applying variance-reduction methods such as antithetic variates, control variates, and quasi-Monte Carlo.
+- Exploring American-style options using the Longstaff–Schwartz method.
+- Investigating stochastic-volatility and jump-diffusion models.
+- Developing an interactive dashboard for estimating simulation requirements from user-provided stock data.
 
 ## Team
 
@@ -215,18 +306,18 @@ Potential extensions described in the capstone include examining different optio
 - **Mausumi Kommineni** (23BCE8048)
 
 **Project Guide:** Dr. Vasavi Sanikommu  
-**School:** School of Computer Science and Engineering, VIT-AP University, Amaravati, India
+**Institution:** VIT-AP University, Amaravati, India
 
 ## References
 
-1. F. Black and M. Scholes, “The Pricing of Options and Corporate Liabilities,” *Journal of Political Economy*, vol. 81, no. 3, pp. 637–654, 1973.
-2. P. Boyle, “Options: A Monte Carlo approach,” *Journal of Financial Economics*, 1977. https://doi.org/10.1016/0304-405X(77)90005-8
-3. P. Boyle, M. Broadie, and P. Glasserman, “Monte Carlo methods for security pricing,” *Journal of Economic Dynamics and Control*, vol. 21, no. 8–9, pp. 1267–1321, 1997.
-4. P. Glasserman, *Monte Carlo Methods in Financial Engineering*. Springer, 2004. https://doi.org/10.1007/978-0-387-21617-1
-5. P. Hörfelt, “On the error in the Monte Carlo pricing of some familiar European path-dependent options,” *Mathematical Finance*, vol. 15, no. 2, pp. 345–357, 2005. https://doi.org/10.1111/j.0960-1627.2005.00222.x
-6. Q. Jiang, “Comparison of Black-Scholes Model and Monte-Carlo Simulation on Stock Price Modeling,” in *Proc. 2019 International Conference on Economic Management and Cultural Industry*, 2019, pp. 135–137. https://doi.org/10.2991/aebmr.k.191217.025
-7. Y. Xiao, “Option Pricing Based on Black-Scholes Model, Monte Carlo Method and Binomial Tree Model,” *BCP Business & Management*, vol. 38, pp. 3411–3416, 2023. https://doi.org/10.54691/bcpbm.v38i.4315
+1. F. Black and M. Scholes, "The Pricing of Options and Corporate Liabilities," *Journal of Political Economy*, vol. 81, no. 3, pp. 637–654, 1973.
+2. P. Boyle, "Options: A Monte Carlo Approach," *Journal of Financial Economics*, 1977. https://doi.org/10.1016/0304-405X(77)90005-8
+3. P. Boyle, M. Broadie, and P. Glasserman, "Monte Carlo Methods for Security Pricing," *Journal of Economic Dynamics and Control*, vol. 21, no. 8–9, pp. 1267–1321, 1997.
+4. P. Glasserman, *Monte Carlo Methods in Financial Engineering*, Springer, 2004. https://doi.org/10.1007/978-0-387-21617-1
+5. P. Hörfelt, "On the Error in the Monte Carlo Pricing of Some Familiar European Path-Dependent Options," *Mathematical Finance*, vol. 15, no. 2, pp. 345–357, 2005. https://doi.org/10.1111/j.0960-1627.2005.00222.x
+6. Q. Jiang, "Comparison of Black-Scholes Model and Monte-Carlo Simulation on Stock Price Modeling," in *Proceedings of the 2019 International Conference on Economic Management and Cultural Industry*, 2019, pp. 135–137. https://doi.org/10.2991/aebmr.k.191217.025
+7. Y. Xiao, "Option Pricing Based on Black-Scholes Model, Monte Carlo Method and Binomial Tree Model," *BCP Business & Management*, vol. 38, pp. 3411–3416, 2023. https://doi.org/10.54691/bcpbm.v38i.4315
 
 ## License
 
-No open-source license has been added. Unless a license is specified, standard copyright restrictions apply.
+No open-source license has been specified. Unless a license is added, standard copyright restrictions apply.
